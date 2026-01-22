@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gab's Portfolio</title>
+<!-- FAVICON FROM YOUR IMAGE -->
+<link rel="icon" type="image/png" href="https://i.imgur.com/kwxFJx5.png">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* BOOT SCREEN - makes u feel like ur in 2005 */
+#boot-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#245edc, #1e4ec9);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  transition: opacity 1s ease;
+}
+
+.boot-logo {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.boot-logo h1 {
+  font-size: 80px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.boot-footer {
+  position: absolute;
+  bottom: 30px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.boot-progress {
+  width: 300px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.boot-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5cb3ff, #0078d7);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.boot-message {
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* DESKTOP - where the magic happens */
+#desktop {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(#1a3d6f, #0f1f3a);
+  position: relative;
+  color: white;
+  padding-bottom: 48px;
+  display: none;
+  cursor: default;
+  transition: filter 0.3s ease, background 0.3s ease;
+}
+
+/* ICON GRID CONTAINER - FIXED SPACING */
+#icon-grid {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 120px);
+  grid-template-rows: repeat(5, 130px);
+  gap: 10px;
+  width: 260px;
+}
+
+/* ICONS - FIXED SELECTION ISSUE */
+.icon {
+  width: 120px;
+  height: 120px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 44px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.icon span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.2;
+  word-break: break-word;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.icon:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+/* REMOVE TEXT SELECTION ON DESKTOP */
+#desktop * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* SETTINGS ICON POSITIONED BOTTOM RIGHT */
+#settings-icon {
+  position: absolute;
+  bottom: 100px;
+  right: 30px;
+  width: 120px;
+  height: 120px;
+}
+
+/* ACTIVITIES ICON POSITIONED BOTTOM LEFT */
+#activities-icon {
+  position: absolute;
+  bottom: 100px;
+  left: 30px;
+  width: 120px;
+  height: 120px;
+}
+
+/* WINDOWS - the things that pop up */
+.window {
+  background: #e0e0e0;
+  color: black;
+  border: 3px solid #000;
+  position: absolute;
+  display: none;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+  z-index: 100;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+/* ACTIVITIES FOLDER WINDOW */
+#activities-folder {
+  width: 500px;
+  min-width: 500px;
+  min-height: 400px;
+  top: 100px;
+  left: 200px;
+}
+
+/* GALLERY WINDOW - FREE POSITIONING */
+#gallery {
+  width: 800px;
+  min-width: 600px;
+  min-height: 400px;
+  top: 100px;
+  left: 200px;
+}
+
+/* OTHER WINDOWS */
+#about, #resume, #education, #links, #faq {
+  width: 540px;
+  top: 120px;
+  left: 200px;
+}
+
+/* PAINT WINDOW */
+#paint {
+  width: 700px;
+  top: 100px;
+  left: 150px;
+}
+
+/* SETTINGS WINDOW */
+#settings {
+  width: 500px;
+  top: 100px;
+  left: 200px;
+}
+
+/* CHEESE TAC TOE WINDOW */
+#cheesetactoe-game {
+  width: 580px;
+  min-height: 650px;
+  top: 50px;
+  left: 200px;
+  background: #fafad2;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, #0a246a, #1e40af);
+  color: white;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: 2px solid #000;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.title-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.title-buttons button {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #000;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.min-btn { 
+  background: #c0c0c0;
+}
+.min-btn:hover { 
+  background: #d0d0d0;
+}
+
+.close-btn { 
+  background: #c42b1c;
+  color: white; 
+}
+.close-btn:hover { 
+  background: #e04132;
+}
+
+.content {
+  padding: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  background: white;
+  min-height: 300px;
+  cursor: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* SETTINGS WINDOW STYLES */
+.settings-content {
+  padding: 20px;
+}
+
+.settings-section {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ccc;
+}
+
+.settings-section h3 {
+  color: #0a246a;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.setting-label {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.slider-container {
+  width: 200px;
+}
+
+.slider {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #ddd;
+  border-radius: 4px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #0a246a;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.value-display {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* FAQ WINDOW STYLES - SCROLLABLE */
+#faq .content {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+#faq .content::-webkit-scrollbar {
+  width: 10px;
+}
+
+#faq .content::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+#faq .content::-webkit-scrollbar-thumb {
+  background: #0a246a;
+  border-radius: 5px;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  color: #0a246a;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faq-question::before {
+  content: "❓";
+  font-size: 16px;
+}
+
+.faq-answer {
+  color: #333;
+  padding-left: 24px;
+  font-size: 16px;
+}
+
+.faq-answer ul {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.faq-answer li {
+  margin-bottom: 5px;
+}
+
+/* PAINT WINDOW STYLES - DoodleDo! */
+#paint .content {
+  padding: 10px;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.paint-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #e0e0e0;
+  border: 2px inset #c0c0c0;
+}
+
+.tool-btn {
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border: 2px outset #c0c0c0;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 80px;
+}
+
+.tool-btn:hover {
+  background: #fff;
+}
+
+.tool-btn.active {
+  border: 2px inset #c0c0c0;
+  background: #c0c0c0;
+}
+
+.tool-slider {
+  width: 120px;
+}
+
+.tool-color {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px;
+  background: #fff;
+  border: 2px inset #c0c0c0;
+  max-width: 300px;
+}
+
+.color-swatch {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #000;
+  cursor: pointer;
+}
+
+.canvas-container {
+  background: white;
+  border: 2px inset #c0c0c0;
+  overflow: auto;
+  max-height: 400px;
+}
+
+#paint-canvas {
+  display: block;
+  background: white;
+  cursor: crosshair;
+}
+
+/* GALLERY WINDOW STYLES - SCROLLABLE WITH PERFECT SQUARES */
+#gallery .content {
+  max-height: 550px;
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.gallery-item {
+  aspect-ratio: 1/1;
+  background: #f0f0f0;
+  border: 3px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* PHOTO VIEWER WINDOW - with panning */
+#photo-viewer {
+  width: 800px;
+  height: 600px;
+  display: none;
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.photo-viewer-content {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.photo-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+}
+
+.photo-container.grabbing {
+  cursor: grabbing;
+}
+
+#photo-viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.3s ease;
+  cursor: grab;
+  position: relative;
+}
+
+.photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background: #e0e0e0;
+  border-top: 2px solid #000;
+}
+
+.photo-btn {
+  padding: 8px 20px;
+  background: #f0f0f0;
+  border: 2px outset #c0c0c0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 100px;
+}
+
+.photo-btn:hover {
+  background: #fff;
+}
+
+/* ACTIVITIES FOLDER STYLES */
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.folder-item {
+  text-align: center;
+  cursor: pointer;
+  padding: 20px 10px;
+  border: 3px outset #c0c0c0;
+  background: #c0c0c0;
+  transition: all 0.2s ease;
+  border-radius: 5px;
+}
+
+.folder-item:hover {
+  background: #e0e0e0;
+  border: 3px inset #c0c0c0;
+  transform: translateY(-3px);
+}
+
+.folder-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.folder-label {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* CHEESE TAC TOE GAME STYLES */
+#cheesetactoe-game .content {
+  background: #fffee0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 15px;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.game-title {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #8B4513;
+  text-shadow: 1px 1px 0 #FFD700;
+}
+
+.game-title .cheese {
+  color: #FFD700;
+}
+
+.game-title .mouse {
+  color: #696969;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 180px;
+}
+
+.selection-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+}
+
+.side-selection {
+  display: flex;
+  gap: 30px;
+}
+
+.side-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 15px;
+  border: 3px outset #c0c0c0;
+  background: #e0e0e0;
+  transition: all 0.2s ease;
+  min-width: 110px;
+  border-radius: 8px;
+}
+
+.side-option:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.side-option.selected {
+  border: 3px inset #c0c0c0;
+  background: #FFD700;
+}
+
+.side-icon {
+  font-size: 48px;
+}
+
+.side-label {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.difficulty-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.difficulty-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.difficulty-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.diff-btn {
+  padding: 8px 16px;
+  border: 2px outset #c0c0c0;
+  background: #e0e0e0;
+  cursor: pointer;
+  font-weight: bold;
+  min-width: 90px;
+  border-radius: 5px;
+}
+
+.diff-btn:hover {
+  background: #f0f0f0;
+}
+
+.diff-btn.selected {
+  border: 2px inset #c0c0c0;
+  background: #c0c0c0;
+}
+
+.ez-btn { 
+  color: #008000;
+  background: #e8f5e8;
+}
+.mid-btn { 
+  color: #ff9900;
+  background: #fff5e8;
+}
+.xtreem-btn { 
+  color: #cc0000;
+  background: #ffe8e8;
+}
+
+.play-btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  border: 3px outset #008000;
+  background: #00cc00;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.play-btn:hover {
+  background: #00ee00;
+  transform: translateY(-1px);
+}
+
+.play-btn:disabled {
+  background: #808080;
+  border: 3px outset #808080;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 15px;
+  background: #8B4513;
+  color: #FFD700;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+.score-display {
+  display: flex;
+  gap: 20px;
+}
+
+.score-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-icon {
+  font-size: 20px;
+}
+
+.turn-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #FFD700;
+  color: #8B4513;
+  border: 2px outset #c0c0c0;
+  border-radius: 5px;
+}
+
+.turn-indicator.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: 280px;
+  height: 280px;
+  margin: 15px 0;
+  background: #8B4513;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.cell {
+  background: #FFF8DC;
+  border: 3px outset #DEB887;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 5px;
+}
+
+.cell:hover {
+  background: #FFEBCD;
+  transform: scale(1.03);
+}
+
+.cell.win-flash {
+  animation: winFlash 0.4s 3;
+}
+
+@keyframes winFlash {
+  0%, 100% { background: #FFF8DC; }
+  50% { background: #90EE90; }
+}
+
+.cell.lose-flash {
+  animation: loseFlash 0.4s 3;
+}
+
+@keyframes loseFlash {
+  0%, 100% { background: #FFF8DC; }
+  50% { background: #FFB6C1; }
+}
+
+.cell.draw-flash {
+  animation: drawFlash 0.4s 3;
+}
+
+@keyframes drawFlash {
+  0%, 100% { background: #FFF8DC; }
+  50% { background: #FFFFE0; }
+}
+
+.game-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.action-btn {
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 3px outset #c0c0c0;
+  background: #e0e0e0;
+  cursor: pointer;
+  min-width: 130px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.play-again-btn {
+  border: 3px outset #008000;
+  background: #00cc00;
+  color: white;
+}
+
+.menu-btn {
+  border: 3px outset #8B4513;
+  background: #D2691E;
+  color: white;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.result-icon {
+  font-size: 80px;
+  animation: celebrate 1s infinite;
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.result-title {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.win-title { 
+  color: #008000;
+  text-shadow: 1px 1px 0 #90EE90;
+}
+.lose-title { 
+  color: #cc0000;
+  text-shadow: 1px 1px 0 #FFB6C1;
+}
+.draw-title { 
+  color: #ff9900;
+  text-shadow: 1px 1px 0 #FFFFE0;
+}
+
+.result-message {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #8B4513;
+}
+
+.final-score {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #8B4513;
+}
+
+/* TASKBAR - bottom bar thingy */
+#taskbar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(to bottom, #245edc, #1a4ec9);
+  border-top: 2px solid #4a7fff;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  gap: 8px;
+  z-index: 1000;
+  cursor: default;
+}
+
+#start-btn {
+  height: 34px;
+  padding: 0 18px;
+  font-weight: bold;
+  border: 2px outset #ffcc00;
+  background: linear-gradient(to bottom, #32cd32, #228b22);
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#start-btn:hover {
+  background: linear-gradient(to bottom, #3cdf3c, #2a9b2a);
+  border: 2px inset #ffcc00;
+}
+
+#taskbar-windows {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+.taskbar-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 2px outset #c0c0c0;
+  background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+  cursor: pointer;
+  font-size: 13px;
+  min-width: 120px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.taskbar-btn:hover {
+  background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+}
+
+.taskbar-btn.active {
+  border: 2px inset #c0c0c0;
+  background: #a0a0a0;
+}
+
+#taskbar-clock {
+  min-width: 100px;
+  text-align: center;
+  background: rgba(0,0,0,0.2);
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 14px;
+  color: white;
+}
+
+/* START MENU - FIXED BLACK TEXT */
+#start-menu {
+  position: absolute;
+  bottom: 48px;
+  left: 6px;
+  width: 280px;
+  background: linear-gradient(to right, #1a4ec9, #245edc);
+  border: 2px solid #4a7fff;
+  display: none;
+  z-index: 9999;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  cursor: default;
+}
+
+#start-menu header {
+  background: linear-gradient(to right, #0a246a, #1e40af);
+  color: white;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: 2px solid #4a7fff;
+}
+
+#start-search {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 14px;
+  outline: none;
+  border-bottom: 1px solid #ccc;
+  cursor: text;
+  color: #000;
+}
+
+#start-search::placeholder {
+  color: #666;
+}
+
+#start-list {
+  max-height: 240px;
+  overflow-y: auto;
+  background: white;
+}
+
+.start-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+  color: #000;
+}
+
+.start-item:hover {
+  background: #0a246a;
+  color: white;
+}
+
+.start-icon {
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot-screen">
+  <div class="boot-logo">
+    <h1>GABRIEL'S PORTFOLIO</h1>
+  </div>
+  
+  <div class="boot-progress">
+    <div class="boot-progress-bar"></div>
+  </div>
+  
+  <div class="boot-message">Starting up...</div>
+  
+  <div class="boot-footer">
+    © 2026 made by gab
+  </div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  
+  <!-- ICON GRID (Left side - 5 rows, 2 columns) -->
+  <div id="icon-grid">
+    <div class="icon" onclick="openWin('about')">
+      👤<span>About Me</span>
+    </div>
+    <div class="icon" onclick="openWin('resume')">
+      📄<span>Resume</span>
+    </div>
+    <div class="icon" onclick="openWin('education')">
+      🎓<span>Education</span>
+    </div>
+    <div class="icon" onclick="openWin('links')">
+      🔗<span>Links</span>
+    </div>
+    <!-- Gallery moved up -->
+    <div class="icon" onclick="openWin('gallery')">
+      🖼️<span>Gallery</span>
+    </div>
+    <!-- FAQs -->
+    <div class="icon" onclick="openWin('faq')">
+      ℹ️<span>FAQs</span>
+    </div>
+    <!-- Empty spot -->
+    <div class="icon" style="visibility: hidden;">
+      📸<span>Gallery</span>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES ICON (Bottom left) -->
+  <div class="icon" id="activities-icon" onclick="openWin('activities-folder')">
+    📁<span>Activities</span>
+  </div>
+
+  <!-- SETTINGS ICON (Bottom right) -->
+  <div class="icon" id="settings-icon" onclick="openWin('settings')">
+    ⚙️<span>Settings</span>
+  </div>
+
+  <!-- ============ WINDOWS ============ -->
+  
+  <!-- ABOUT ME WINDOW -->
+  <div class="window" id="about">
+    <div class="title-bar">
+      <span>About Me</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('about')">_</button>
+        <button class="close-btn" onclick="closeWin('about')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div style="display: flex; gap: 25px; margin-bottom: 20px;">
+        <!-- PROFILE PICTURE AREA -->
+        <div style="text-align: center; flex-shrink: 0;">
+          <div style="width: 150px; height: 150px; border-radius: 50%; background: #ccc; margin-bottom: 10px; overflow: hidden; border: 4px solid #000080;">
+            <img id="profile-pic" src="https://i.imgur.com/fpIA402.png" alt="Your Picture" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+        
+        <!-- BIO INFO -->
+        <div>
+          <h2 style="color: #000080; margin-bottom: 10px; font-size: 24px;">Gabriel Torres</h2>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>PH-based student / creative</strong></p>
+          
+          <p style="font-size: 16px; margin-bottom: 15px;">I’m an architecture college student and multidisciplinary creative working across graphic design, video editing, multimedia, music composition, and coding. My work explores the relationship between structure and emotion, blending visuals, motion, sound, and logic to create expressive, modern pieces. You can call me Gato, Gumball, or Gab.</p>
+          
+          <ul style="font-size: 16px; padding-left: 20px;">
+            <li>Create <strong>hand-drawn pictures</strong></li>
+            <li>Create <strong>graphics</strong> about anything</li>
+            <li>Make stuff I find interesting</li>
+          </ul>
+		  <p style="font-size: 16px; margin-bottom: 15px;"> </p>
+		  <p style="font-size: 16px; margin-bottom: 15px;">Contact me: gabtorresworks@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME WINDOW -->
+  <div class="window" id="resume">
+    <div class="title-bar">
+      <span>Resume</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('resume')">_</button>
+        <button class="close-btn" onclick="closeWin('resume')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Experience</h2>
+      <div style="margin-bottom: 25px;">
+        <h3 style="color: #0a246a; font-size: 20px; margin-bottom: 8px;">Graphic Designer</h3>
+        <p style="font-size: 16px; color: #666; margin-bottom: 5px;">2024 - Present</p>
+        <p style="font-size: 16px;">Making posters for MZK music studio</p>
+      </div>
+      
+      <div style="margin-bottom: 25px;">
+        <h3 style="color: #0a246a; font-size: 20px; margin-bottom: 8px;">Video Editor</h3>
+        <p style="font-size: 16px; color: #666; margin-bottom: 5px;">2020 - Present</p>
+        <p style="font-size: 16px;">Making hopecore edits on Instagram</p>
+      </div>
+      
+      <h2 style="color: #000080; margin-bottom: 15px; font-size: 24px;">Skills:</h2>
+      <p style="font-size: 16px; margin-bottom: 10px;">• Social media graphics</p>
+      <p style="font-size: 16px; margin-bottom: 10px;">• Communication</p>
+      <p style="font-size: 16px; margin-bottom: 10px;">• Music Production</p>
+      <p style="font-size: 16px;">• Content Creation</p>
+    </div>
+  </div>
+
+  <!-- EDUCATION WINDOW -->
+  <div class="window" id="education">
+    <div class="title-bar">
+      <span>Education</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('education')">_</button>
+        <button class="close-btn" onclick="closeWin('education')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Educational Background</h2>
+      <div style="margin-bottom: 25px;">
+        <h3 style="color: #0a246a; font-size: 20px; margin-bottom: 8px;">Bachelor of Science in Architecture</h3>
+        <p style="font-size: 16px; color: #666; margin-bottom: 5px;">De La Salle University - Dasmarinas</p>
+        <p style="font-size: 16px; color: #666;">2023 - present</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKS WINDOW -->
+  <div class="window" id="links">
+    <div class="title-bar">
+      <span>Links</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('links')">_</button>
+        <button class="close-btn" onclick="closeWin('links')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Important Links</h2>
+      
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">▶️</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">YouTube</p>
+            <a href="https://www.youtube.com/@roadsidetrash" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://www.youtube.com/@roadsidetrash
+            </a>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">✕</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">Twitter/X</p>
+            <a href="https://x.com/gummmbaaallll" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://x.com/gummmbaaallll
+            </a>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">📸</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">Art</p>
+            <a href="https://www.instagram.com/gums.art/" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://www.instagram.com/gums.art/
+            </a>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">📸</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">Pubmat</p>
+            <a href="https://www.instagram.com/fuzz.type/" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://www.instagram.com/fuzz.type/
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES FOLDER WINDOW (UPDATED: Only 2 activities) -->
+  <div class="window" id="activities-folder">
+    <div class="title-bar">
+      <span>Activities</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('activities-folder')">_</button>
+        <button class="close-btn" onclick="closeWin('activities-folder')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="folder-grid">
+        <div class="folder-item" onclick="openWin('cheesetactoe-game')">
+          <div class="folder-icon">🧀</div>
+          <div class="folder-label">CheeseTacToe</div>
+        </div>
+        
+        <div class="folder-item" onclick="openWin('paint')">
+          <div class="folder-icon">🎨</div>
+          <div class="folder-label">DoodleDoo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOODLEDO (PAINT) WINDOW -->
+  <div class="window" id="paint">
+    <div class="title-bar">
+      <span>DoodleDo - Untitled</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('paint')">_</button>
+        <button class="close-btn" onclick="closeWin('paint')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="paint-toolbar">
+        <!-- Tools -->
+        <button class="tool-btn active" onclick="selectTool('brush')">
+          🖌️ Brush
+        </button>
+        <button class="tool-btn" onclick="selectTool('eraser')">
+          🧽 Eraser
+        </button>
+        <button class="tool-btn" onclick="selectTool('bucket')">
+          🪣 Fill
+        </button>
+        
+        <!-- Brush/Eraser Size -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span>Size:</span>
+          <input type="range" min="1" max="50" value="5" class="tool-slider" id="brush-size">
+          <span id="brush-size-value">5</span>
+        </div>
+        
+        <!-- Color Picker -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span>Color:</span>
+          <input type="color" id="color-picker" value="#000000" style="width: 40px; height: 30px;">
+          <div class="tool-color" id="current-color" style="background: #000000;"></div>
+        </div>
+        
+        <!-- Clear Canvas -->
+        <button class="tool-btn" onclick="clearCanvas()">
+          🗑️ Clear
+        </button>
+      </div>
+      
+      <!-- Color Palette -->
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #000000;" onclick="selectColor('#000000')"></div>
+        <div class="color-swatch" style="background: #ff0000;" onclick="selectColor('#ff0000')"></div>
+        <div class="color-swatch" style="background: #00ff00;" onclick="selectColor('#00ff00')"></div>
+        <div class="color-swatch" style="background: #0000ff;" onclick="selectColor('#0000ff')"></div>
+        <div class="color-swatch" style="background: #ffff00;" onclick="selectColor('#ffff00')"></div>
+        <div class="color-swatch" style="background: #ff00ff;" onclick="selectColor('#ff00ff')"></div>
+        <div class="color-swatch" style="background: #00ffff;" onclick="selectColor('#00ffff')"></div>
+        <div class="color-swatch" style="background: #ff8000;" onclick="selectColor('#ff8000')"></div>
+        <div class="color-swatch" style="background: #8000ff;" onclick="selectColor('#8000ff')"></div>
+        <div class="color-swatch" style="background: #0080ff;" onclick="selectColor('#0080ff')"></div>
+        <div class="color-swatch" style="background: #ff0080;" onclick="selectColor('#ff0080')"></div>
+        <div class="color-swatch" style="background: #80ff00;" onclick="selectColor('#80ff00')"></div>
+        <div class="color-swatch" style="background: #ffffff; border: 1px solid #ccc;" onclick="selectColor('#ffffff')"></div>
+        <div class="color-swatch" style="background: #808080;" onclick="selectColor('#808080')"></div>
+        <div class="color-swatch" style="background: #c0c0c0;" onclick="selectColor('#c0c0c0')"></div>
+        <div class="color-swatch" style="background: #400000;" onclick="selectColor('#400000')"></div>
+        <div class="color-swatch" style="background: #004000;" onclick="selectColor('#004000')"></div>
+        <div class="color-swatch" style="background: #000040;" onclick="selectColor('#000040')"></div>
+      </div>
+      
+      <!-- Canvas -->
+      <div class="canvas-container" style="margin-top: 15px;">
+        <canvas id="paint-canvas" width="640" height="480"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEESE TAC TOE GAME WINDOW -->
+  <div class="window" id="cheesetactoe-game">
+    <div class="title-bar">
+      <span>CheeseTacToe</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('cheesetactoe-game')">_</button>
+        <button class="close-btn" onclick="closeWin('cheesetactoe-game')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="game-container">
+        <!-- MENU SCREEN -->
+        <div id="menu-screen" class="screen">
+          <div class="game-title">
+            <span class="cheese">CHEESE</span> <span class="mouse">TAC TOE</span>
+          </div>
+          <div class="menu-buttons">
+            <button class="action-btn play-again-btn" onclick="goToSelectScreen()">START GAME</button>
+            <button class="action-btn menu-btn" onclick="closeWin('cheesetactoe-game')">EXIT</button>
+          </div>
+        </div>
+
+        <!-- SELECT SCREEN -->
+        <div id="select-screen" class="screen" style="display: none;">
+          <div class="selection-container">
+            <div class="game-title" style="font-size: 24px; margin-bottom: 15px;">CHOOSE YOUR SIDE</div>
+            
+            <div class="side-selection">
+              <div class="side-option" onclick="selectSide('cheese')" id="cheese-option">
+                <div class="side-icon">🧀</div>
+                <div class="side-label">CHEESE</div>
+              </div>
+              <div class="side-option" onclick="selectSide('mouse')" id="mouse-option">
+                <div class="side-icon">🐭</div>
+                <div class="side-label">MOUSE</div>
+              </div>
+            </div>
+
+            <div class="difficulty-container">
+              <div class="difficulty-label">DIFFICULTY:</div>
+              <div class="difficulty-buttons">
+                <button class="diff-btn ez-btn" onclick="selectDifficulty('ez')">EZ</button>
+                <button class="diff-btn mid-btn" onclick="selectDifficulty('mid')">MID</button>
+                <button class="diff-btn xtreem-btn" onclick="selectDifficulty('xtreem')">XTREEM</button>
+              </div>
+            </div>
+
+            <button id="play-btn" class="play-btn" onclick="startGame()" disabled>PLAY!</button>
+          </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="screen" style="display: none;">
+          <div class="game-header">
+            <div class="score-display">
+              <div class="score-item">
+                <span class="score-icon" id="player-icon">🧀</span>
+                <span id="player-score">0</span>
+              </div>
+              <div class="score-item">
+                <span class="score-icon" id="bot-icon">🐭</span>
+                <span id="bot-score">0</span>
+              </div>
+            </div>
+            <div class="turn-indicator" id="turn-indicator">
+              <span id="turn-icon">🧀</span>
+              <span id="turn-text">Your turn</span>
+            </div>
+          </div>
+
+          <div class="board-container">
+            <div class="board" id="game-board">
+              <!-- Cells will be generated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="screen" style="display: none;">
+          <div class="result-container">
+            <div class="result-icon" id="result-icon">🎉</div>
+            <div class="result-title" id="result-title">VICTORY!</div>
+            <div class="result-message" id="result-message">Cheese defeats Mouse!</div>
+            <div class="final-score" id="final-score">3 - 1</div>
+            
+            <div class="game-buttons">
+              <button class="action-btn play-again-btn" onclick="playAgain()">PLAY AGAIN</button>
+              <button class="action-btn menu-btn" onclick="quitToMenu()">MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ WINDOW (SCROLLABLE) -->
+  <div class="window" id="faq">
+    <div class="title-bar">
+      <span>Frequently Asked Questions</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('faq')">_</button>
+        <button class="close-btn" onclick="closeWin('faq')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="faq-item">
+        <div class="faq-question">What services do you offer?</div>
+        <div class="faq-answer">
+          I offer graphic design services including branding, posters, social media graphics, layouts, and basic visual content design.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">How can I contact you?</div>
+        <div class="faq-answer">
+          You can reach me through my email or social media links listed on this portfolio.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Can you work with a client's ideas or references?</div>
+        <div class="faq-answer">
+           Absolutely. I enjoy collaborating and turning client ideas or references into clean, effective designs.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Do you accept freelance or commission work?</div>
+        <div class="faq-answer">
+          Yes, I'm open to freelance projects and commissions depending on availability.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Are revisions included?</div>
+        <div class="faq-answer">
+          Yes, reasonable revisions are included to ensure the final design meets expectations.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Do you have knowledge in coding?</div>
+        <div class="faq-answer">
+          Yes! I do in fact have intermediate level knowledge in coding.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY WINDOW -->
+  <div class="window" id="gallery">
+    <div class="title-bar">
+      <span>Gallery</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('gallery')">_</button>
+        <button class="close-btn" onclick="closeWin('gallery')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Photo Gallery</h2>
+      <p style="font-size: 16px; margin-bottom: 20px; color: #666;">
+        Click any image to view larger
+      </p>
+      
+      <div class="gallery-grid">
+        <!-- YOUR 5 IMAGES -->
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/wMLnFG9.jpeg')">
+          <img src="https://i.imgur.com/wMLnFG9.jpeg" alt="Image 1" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/vy4lgbU.jpeg')">
+          <img src="https://i.imgur.com/vy4lgbU.jpeg" alt="Image 2" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/1O7SFlT.jpeg')">
+          <img src="https://i.imgur.com/1O7SFlT.jpeg" alt="Image 3" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/Hy9m8kn.jpeg')">
+          <img src="https://i.imgur.com/Hy9m8kn.jpeg" alt="Image 4" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/BgISKy1.jpeg')">
+          <img src="https://i.imgur.com/BgISKy1.jpeg" alt="Image 5" class="gallery-img">
+        </div>
+        
+        <!-- INSTAGRAM LINK SQUARE -->
+        <div class="gallery-item" onclick="window.open('https://www.instagram.com/fuzz.type/', '_blank')" 
+             style="cursor: pointer; background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: white; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 15px;">📸</div>
+            <div style="font-size: 18px; font-weight: bold;">Instagram</div>
+            <div style="font-size: 14px; margin-top: 5px;">@fuzz.type</div>
+            <div style="font-size: 12px; margin-top: 10px; opacity: 0.9;">Click to view →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO VIEWER WINDOW -->
+  <div class="window" id="photo-viewer">
+    <div class="title-bar">
+      <span>Photo Viewer</span>
+      <div class="title-buttons">
+        <button class="close-btn" onclick="closeWin('photo-viewer')">X</button>
+      </div>
+    </div>
+    <div class="photo-viewer-content">
+      <div class="photo-container" id="photo-container">
+        <img id="photo-viewer-img" src="" alt="Full size photo">
+      </div>
+      <div class="photo-controls">
+        <button class="photo-btn" onclick="zoomOut()">− Zoom Out</button>
+        <button class="photo-btn" onclick="resetZoom()">Reset</button>
+        <button class="photo-btn" onclick="zoomIn()">+ Zoom In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS WINDOW (ENHANCED) -->
+  <div class="window" id="settings">
+    <div class="title-bar">
+      <span>Settings</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('settings')">_</button>
+        <button class="close-btn" onclick="closeWin('settings')">X</button>
+      </div>
+    </div>
+    <div class="settings-content">
+      <div class="settings-section">
+        <h3>Display Settings</h3>
+        <div class="setting-item">
+          <div class="setting-label">Brightness</div>
+          <div class="slider-container">
+            <input type="range" min="0" max="100" value="50" class="slider" id="brightness-slider">
+          </div>
+          <div class="value-display" id="brightness-value">100%</div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">Contrast</div>
+          <div class="slider-container">
+            <input type="range" min="50" max="150" value="100" class="slider" id="contrast-slider">
+          </div>
+          <div class="value-display" id="contrast-value">100%</div>
+        </div>
+      </div>
+      
+      <div class="settings-section">
+        <h3>Theme Settings</h3>
+        <div class="setting-item">
+          <div class="setting-label">Theme Mode</div>
+          <select id="theme-select" style="padding: 5px; border: 1px solid #ccc; font-size: 16px;">
+            <option value="default">Default Blue</option>
+            <option value="green">Green Theme</option>
+            <option value="purple">Purple Theme</option>
+            <option value="sunset">Sunset Theme</option>
+            <option value="pink">Pink Theme</option>
+            <option value="rainbow">Rainbow Theme</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">Icon Size</div>
+          <div class="slider-container">
+            <input type="range" min="80" max="150" value="120" class="slider" id="icon-size-slider">
+          </div>
+          <div class="value-display" id="icon-size-value">120px</div>
+        </div>
+      </div>
+      
+      <div class="settings-section">
+        <h3>Window Settings</h3>
+        <div class="setting-item">
+          <div class="setting-label">Window Transparency</div>
+          <div class="slider-container">
+            <input type="range" min="80" max="100" value="100" class="slider" id="transparency-slider">
+          </div>
+          <div class="value-display" id="transparency-value">100%</div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">Snap Windows</div>
+          <input type="checkbox" id="snap-windows" checked style="width: 20px; height: 20px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- START MENU -->
+  <div id="start-menu">
+    <header>Start</header>
+    <input id="start-search" placeholder="Search programs..." />
+    <div id="start-list"></div>
+  </div>
+
+  <!-- TASKBAR -->
+  <div id="taskbar">
+    <button id="start-btn">start</button>
+    <div id="taskbar-windows"></div>
+    <div id="taskbar-clock"></div>
+  </div>
+
+</div>
+
+<script>
+// ==================== BOOT SCREEN ====================
+const bootScreen = document.getElementById('boot-screen');
+const bootProgress = document.querySelector('.boot-progress-bar');
+const bootMessage = document.querySelector('.boot-message');
+const desktop = document.getElementById('desktop');
+
+// Boot sequence
+setTimeout(() => {
+  bootProgress.style.width = '30%';
+  bootMessage.textContent = 'Loading system files...';
+}, 800);
+
+setTimeout(() => {
+  bootProgress.style.width = '60%';
+  bootMessage.textContent = 'Initializing devices...';
+}, 1800);
+
+setTimeout(() => {
+  bootProgress.style.width = '90%';
+  bootMessage.textContent = 'Starting Gabriel\'s Portfolio...';
+}, 2800);
+
+setTimeout(() => {
+  bootProgress.style.width = '100%';
+  bootMessage.textContent = 'Welcome!';
+  
+  setTimeout(() => {
+    bootScreen.style.opacity = '0';
+    setTimeout(() => {
+      bootScreen.style.display = 'none';
+      desktop.style.display = 'block';
+      updateClock();
+      initPaint();
+      initSettings();
+      initCheeseTacToe();
+    }, 1000);
+  }, 500);
+}, 3800);
+
+// ==================== FIXED: NO TEXT SELECTION ON ICONS ====================
+document.addEventListener('selectstart', function(e) {
+  if (e.target.closest('.icon') || e.target.closest('#desktop') || e.target.closest('.title-bar')) {
+    e.preventDefault();
+  }
+});
+
+document.querySelectorAll('.icon').forEach(icon => {
+  icon.addEventListener('dragstart', (e) => e.preventDefault());
+});
+
+// ==================== DESKTOP FUNCTIONALITY ====================
+const apps = [
+  "About","Resume","Education","Links","Gallery","Activities","DoodleDo","FAQs","Settings"
+];
+
+const startMenu = document.getElementById("start-menu");
+const startBtn = document.getElementById("start-btn");
+const search = document.getElementById("start-search");
+const list = document.getElementById("start-list");
+
+startBtn.onclick = () => {
+  startMenu.style.display =
+    startMenu.style.display === "block" ? "none" : "block";
+  search.value = "";
+  renderList(apps);
+  search.focus();
+};
+
+document.addEventListener("click", e => {
+  if (!startMenu.contains(e.target) && e.target !== startBtn) {
+    startMenu.style.display = "none";
+  }
+});
+
+function renderList(items) {
+  list.innerHTML = "";
+  items.forEach(name => {
+    const div = document.createElement("div");
+    div.className = "start-item";
+    
+    const iconSpan = document.createElement("span");
+    iconSpan.className = "start-icon";
+    
+    const icons = {
+      "About": "👤",
+      "Resume": "📄",
+      "Education": "🎓",
+      "Links": "🔗",
+      "Gallery": "🖼️",
+      "Activities": "📁",
+      "DoodleDo": "🎨",
+      "FAQs": "ℹ️",
+      "Settings": "⚙️"
+    };
+    
+    iconSpan.textContent = icons[name] || "📄";
+    div.appendChild(iconSpan);
+    
+    const textSpan = document.createElement("span");
+    textSpan.textContent = name;
+    div.appendChild(textSpan);
+    
+    div.onclick = () => {
+      openWin(name.toLowerCase());
+      startMenu.style.display = "none";
+    };
+    list.appendChild(div);
+  });
+}
+
+search.oninput = () => {
+  const q = search.value.toLowerCase();
+  renderList(apps.filter(a => a.toLowerCase().includes(q)));
+};
+
+function openWin(id) {
+  const win = document.getElementById(id);
+  if (!win) return;
+  
+  win.style.display = "block";
+  win.style.zIndex = Date.now();
+
+  // Update active taskbar button
+  document.querySelectorAll('.taskbar-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  let taskbarBtn = document.getElementById("btn-" + id);
+  if (!taskbarBtn) {
+    taskbarBtn = document.createElement("button");
+    taskbarBtn.className = "taskbar-btn";
+    taskbarBtn.id = "btn-" + id;
+    taskbarBtn.textContent = win.querySelector(".title-bar span").textContent;
+    taskbarBtn.onclick = () => {
+      toggleWin(id);
+    };
+    document.getElementById("taskbar-windows").appendChild(taskbarBtn);
+  }
+  
+  taskbarBtn.classList.add('active');
+}
+
+function toggleWin(id) {
+  const win = document.getElementById(id);
+  if (!win) return;
+  
+  const isVisible = win.style.display === "block";
+  win.style.display = isVisible ? "none" : "block";
+  
+  if (!isVisible) {
+    win.style.zIndex = Date.now();
+  }
+  
+  const taskbarBtn = document.getElementById("btn-" + id);
+  if (taskbarBtn) {
+    taskbarBtn.classList.toggle('active', !isVisible);
+  }
+}
+
+function minimizeWin(id) {
+  document.getElementById(id).style.display = "none";
+  const taskbarBtn = document.getElementById("btn-" + id);
+  if (taskbarBtn) {
+    taskbarBtn.classList.remove('active');
+  }
+}
+
+function closeWin(id) {
+  document.getElementById(id).style.display = "none";
+  const btn = document.getElementById("btn-" + id);
+  if (btn) btn.remove();
+  
+  // Special handling for games
+  if (id === 'cheesetactoe-game') {
+    quitToMenu();
+  }
+}
+
+/* DRAG WINDOWS */
+document.querySelectorAll(".window").forEach(win => {
+  const bar = win.querySelector(".title-bar");
+  
+  bar.addEventListener('mousedown', function(e) {
+    if (e.target.closest('.title-buttons')) return;
+    
+    let x = e.clientX - win.offsetLeft;
+    let y = e.clientY - win.offsetTop;
+    
+    const onMouseMove = (e) => {
+      let newLeft = e.clientX - x;
+      let newTop = e.clientY - y;
+      
+      const maxLeft = window.innerWidth - win.offsetWidth;
+      const maxTop = window.innerHeight - 150;
+      
+      newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+      newTop = Math.max(0, Math.min(newTop, maxTop));
+      
+      win.style.left = newLeft + "px";
+      win.style.top = newTop + "px";
+    };
+    
+    const onMouseUp = () => {
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+    };
+    
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+    
+    win.style.zIndex = Date.now();
+  });
+});
+
+// ==================== PHOTO VIEWER WITH PANNING ====================
+let currentZoom = 1;
+let isDragging = false;
+let startX, startY;
+let translateX = 0, translateY = 0;
+
+function openPhotoViewer(imageUrl) {
+  const viewer = document.getElementById('photo-viewer');
+  const img = document.getElementById('photo-viewer-img');
+  const container = document.getElementById('photo-container');
+  
+  img.src = imageUrl;
+  currentZoom = 1;
+  translateX = 0;
+  translateY = 0;
+  img.style.transform = `scale(${currentZoom}) translate(${translateX}px, ${translateY}px)`;
+  
+  // Reset container position
+  container.style.overflow = 'hidden';
+  
+  openWin('photo-viewer');
+}
+
+function zoomIn() {
+  currentZoom += 0.2;
+  updateImageTransform();
+}
+
+function zoomOut() {
+  if (currentZoom > 0.3) {
+    currentZoom -= 0.2;
+    updateImageTransform();
+  }
+}
+
+function resetZoom() {
+  currentZoom = 1;
+  translateX = 0;
+  translateY = 0;
+  updateImageTransform();
+}
+
+function updateImageTransform() {
+  const img = document.getElementById('photo-viewer-img');
+  img.style.transform = `scale(${currentZoom}) translate(${translateX}px, ${translateY}px)`;
+}
+
+// Panning functionality
+const photoContainer = document.getElementById('photo-container');
+const photoViewerImg = document.getElementById('photo-viewer-img');
+
+photoContainer.addEventListener('mousedown', function(e) {
+  if (currentZoom > 1) {
+    isDragging = true;
+    photoContainer.classList.add('grabbing');
+    startX = e.clientX - translateX;
+    startY = e.clientY - translateY;
+  }
+});
+
+document.addEventListener('mousemove', function(e) {
+  if (!isDragging) return;
+  
+  translateX = e.clientX - startX;
+  translateY = e.clientY - startY;
+  
+  // Limit panning based on zoom level
+  const maxTranslate = (currentZoom - 1) * 100;
+  translateX = Math.max(-maxTranslate, Math.min(maxTranslate, translateX));
+  translateY = Math.max(-maxTranslate, Math.min(maxTranslate, translateY));
+  
+  updateImageTransform();
+});
+
+document.addEventListener('mouseup', function() {
+  if (isDragging) {
+    isDragging = false;
+    photoContainer.classList.remove('grabbing');
+  }
+});
+
+// Wheel zoom with panning
+photoContainer.addEventListener('wheel', function(e) {
+  e.preventDefault();
+  
+  const rect = photoContainer.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  
+  const oldZoom = currentZoom;
+  
+  if (e.deltaY < 0) {
+    currentZoom = Math.min(3, currentZoom + 0.2);
+  } else {
+    currentZoom = Math.max(0.3, currentZoom - 0.2);
+  }
+  
+  // Adjust translation to zoom towards mouse position
+  if (currentZoom > 1) {
+    const zoomChange = currentZoom - oldZoom;
+    translateX -= (mouseX - rect.width / 2 - translateX) * (zoomChange / oldZoom);
+    translateY -= (mouseY - rect.height / 2 - translateY) * (zoomChange / oldZoom);
+    
+    // Limit panning
+    const maxTranslate = (currentZoom - 1) * 100;
+    translateX = Math.max(-maxTranslate, Math.min(maxTranslate, translateX));
+    translateY = Math.max(-maxTranslate, Math.min(maxTranslate, translateY));
+  } else {
+    translateX = 0;
+    translateY = 0;
+  }
+  
+  updateImageTransform();
+});
+
+// ==================== PAINT APP FUNCTIONALITY ====================
+let paintCanvas, paintCtx;
+let currentTool = 'brush';
+let isDrawing = false;
+let currentColor = '#000000';
+let brushSize = 5;
+
+function initPaint() {
+  paintCanvas = document.getElementById('paint-canvas');
+  paintCtx = paintCanvas.getContext('2d');
+  
+  // Set canvas background to white
+  paintCtx.fillStyle = '#ffffff';
+  paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+  
+  // Event listeners for drawing
+  paintCanvas.addEventListener('mousedown', startDrawing);
+  paintCanvas.addEventListener('mousemove', draw);
+  paintCanvas.addEventListener('mouseup', stopDrawing);
+  paintCanvas.addEventListener('mouseout', stopDrawing);
+  
+  // Color picker
+  const colorPicker = document.getElementById('color-picker');
+  colorPicker.addEventListener('input', (e) => {
+    currentColor = e.target.value;
+    document.getElementById('current-color').style.background = currentColor;
+  });
+  
+  // Brush size slider
+  const brushSizeSlider = document.getElementById('brush-size');
+  const brushSizeValue = document.getElementById('brush-size-value');
+  
+  brushSizeSlider.addEventListener('input', (e) => {
+    brushSize = parseInt(e.target.value);
+    brushSizeValue.textContent = brushSize;
+  });
+}
+
+function selectTool(tool) {
+  currentTool = tool;
+  
+  // Update active tool button
+  document.querySelectorAll('.tool-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  if (tool === 'brush') {
+    document.querySelector('.tool-btn:nth-child(1)').classList.add('active');
+  } else if (tool === 'eraser') {
+    document.querySelector('.tool-btn:nth-child(2)').classList.add('active');
+  } else if (tool === 'bucket') {
+    document.querySelector('.tool-btn:nth-child(3)').classList.add('active');
+  }
+}
+
+function selectColor(color) {
+  currentColor = color;
+  document.getElementById('color-picker').value = color;
+  document.getElementById('current-color').style.background = color;
+}
+
+function startDrawing(e) {
+  isDrawing = true;
+  
+  if (currentTool === 'bucket') {
+    fillArea(e.offsetX, e.offsetY);
+    return;
+  }
+  
+  draw(e);
+}
+
+function draw(e) {
+  if (!isDrawing) return;
+  
+  const x = e.offsetX;
+  const y = e.offsetY;
+  
+  paintCtx.lineWidth = brushSize;
+  paintCtx.lineCap = 'round';
+  paintCtx.lineJoin = 'round';
+  
+  if (currentTool === 'brush') {
+    paintCtx.strokeStyle = currentColor;
+    paintCtx.lineTo(x, y);
+    paintCtx.stroke();
+    paintCtx.beginPath();
+    paintCtx.moveTo(x, y);
+  } else if (currentTool === 'eraser') {
+    paintCtx.strokeStyle = '#ffffff';
+    paintCtx.lineTo(x, y);
+    paintCtx.stroke();
+    paintCtx.beginPath();
+    paintCtx.moveTo(x, y);
+  }
+}
+
+function stopDrawing() {
+  isDrawing = false;
+  paintCtx.beginPath();
+}
+
+function fillArea(x, y) {
+  const imageData = paintCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
+  const targetColor = getPixelColor(imageData, x, y);
+  const fillColor = hexToRgb(currentColor);
+  
+  if (colorsMatch(targetColor, fillColor)) return;
+  
+  const stack = [[x, y]];
+  const visited = new Set();
+  
+  while (stack.length > 0) {
+    const [cx, cy] = stack.pop();
+    const key = `${cx},${cy}`;
+    
+    if (visited.has(key)) continue;
+    if (cx < 0 || cx >= paintCanvas.width || cy < 0 || cy >= paintCanvas.height) continue;
+    
+    const currentPixelColor = getPixelColor(imageData, cx, cy);
+    
+    if (colorsMatch(currentPixelColor, targetColor)) {
+      setPixelColor(imageData, cx, cy, fillColor);
+      visited.add(key);
+      
+      stack.push([cx + 1, cy]);
+      stack.push([cx - 1, cy]);
+      stack.push([cx, cy + 1]);
+      stack.push([cx, cy - 1]);
+    }
+  }
+  
+  paintCtx.putImageData(imageData, 0, 0);
+}
+
+function getPixelColor(imageData, x, y) {
+  const index = (y * imageData.width + x) * 4;
+  return [
+    imageData.data[index],
+    imageData.data[index + 1],
+    imageData.data[index + 2],
+    imageData.data[index + 3]
+  ];
+}
+
+function setPixelColor(imageData, x, y, color) {
+  const index = (y * imageData.width + x) * 4;
+  imageData.data[index] = color[0];
+  imageData.data[index + 1] = color[1];
+  imageData.data[index + 2] = color[2];
+  imageData.data[index + 3] = color[3];
+}
+
+function colorsMatch(color1, color2) {
+  return color1[0] === color2[0] &&
+         color1[1] === color2[1] &&
+         color1[2] === color2[2] &&
+         color1[3] === color2[3];
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return [r, g, b, 255];
+}
+
+function clearCanvas() {
+  paintCtx.fillStyle = '#ffffff';
+  paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+}
+
+// ==================== CHEESE TAC TOE GAME ====================
+let gameState = 'MENU';
+let playerSide = 'cheese';
+let botSide = 'mouse';
+let difficulty = 'ez';
+let playerScore = 0;
+let botScore = 0;
+let board = ['', '', '', '', '', '', '', '', ''];
+let currentPlayer = 'player';
+let gameActive = false;
+let selectedSide = null;
+let selectedDifficulty = null;
+let isFlashing = false;
+
+function initCheeseTacToe() {
+  // Initialize game screens
+  document.getElementById('menu-screen').style.display = 'flex';
+  document.getElementById('select-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  gameState = 'MENU';
+  resetCheeseGame();
+}
+
+function resetCheeseGame() {
+  playerScore = 0;
+  botScore = 0;
+  board = ['', '', '', '', '', '', '', '', ''];
+  gameActive = false;
+  selectedSide = null;
+  selectedDifficulty = null;
+  isFlashing = false;
+  
+  // Update UI
+  document.getElementById('player-score').textContent = '0';
+  document.getElementById('bot-score').textContent = '0';
+  document.getElementById('play-btn').disabled = true;
+  
+  // Reset selections
+  document.querySelectorAll('.side-option').forEach(opt => opt.classList.remove('selected'));
+  document.querySelectorAll('.diff-btn').forEach(btn => btn.classList.remove('selected'));
+}
+
+function goToSelectScreen() {
+  document.getElementById('menu-screen').style.display = 'none';
+  document.getElementById('select-screen').style.display = 'flex';
+  gameState = 'SELECT';
+}
+
+function selectSide(side) {
+  selectedSide = side;
+  playerSide = side;
+  botSide = side === 'cheese' ? 'mouse' : 'cheese';
+  
+  // Update UI
+  document.querySelectorAll('.side-option').forEach(opt => opt.classList.remove('selected'));
+  document.getElementById(side + '-option').classList.add('selected');
+  
+  // Update game screen icons
+  document.getElementById('player-icon').textContent = side === 'cheese' ? '🧀' : '🐭';
+  document.getElementById('bot-icon').textContent = side === 'cheese' ? '🐭' : '🧀';
+  
+  checkPlayReady();
+}
+
+function selectDifficulty(diff) {
+  selectedDifficulty = diff;
+  difficulty = diff;
+  
+  // Update UI
+  document.querySelectorAll('.diff-btn').forEach(btn => btn.classList.remove('selected'));
+  document.querySelector('.' + diff + '-btn').classList.add('selected');
+  
+  checkPlayReady();
+}
+
+function checkPlayReady() {
+  const playBtn = document.getElementById('play-btn');
+  playBtn.disabled = !(selectedSide && selectedDifficulty);
+}
+
+function startGame() {
+  if (!selectedSide || !selectedDifficulty) return;
+  
+  document.getElementById('select-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'flex';
+  gameState = 'PLAYING';
+  gameActive = true;
+  isFlashing = false;
+  
+  // Initialize board
+  const boardElement = document.getElementById('game-board');
+  boardElement.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.index = i;
+    cell.onclick = () => playerMove(i);
+    boardElement.appendChild(cell);
+  }
+  
+  // Reset board state
+  board = ['', '', '', '', '', '', '', '', ''];
+  
+  // Player always starts first
+  currentPlayer = 'player';
+  updateTurnIndicator();
+}
+
+function updateTurnIndicator() {
+  const indicator = document.getElementById('turn-indicator');
+  const icon = document.getElementById('turn-icon');
+  const text = document.getElementById('turn-text');
+  
+  if (currentPlayer === 'player') {
+    icon.textContent = playerSide === 'cheese' ? '🧀' : '🐭';
+    text.textContent = 'Your turn';
+    indicator.classList.add('blink');
+  } else {
+    icon.textContent = botSide === 'cheese' ? '🧀' : '🐭';
+    text.textContent = 'Bot thinking...';
+    indicator.classList.remove('blink');
+  }
+}
+
+function playerMove(index) {
+  if (!gameActive || currentPlayer !== 'player' || board[index] !== '' || isFlashing) return;
+  
+  // Make move
+  board[index] = playerSide;
+  const cell = document.querySelector(`.cell[data-index="${index}"]`);
+  cell.textContent = playerSide === 'cheese' ? '🧀' : '🐭';
+  cell.style.cursor = 'default';
+  
+  // Check for win/draw
+  const result = checkGameResult();
+  if (result === playerSide) {
+    flashAndShowResult('win');
+    return;
+  }
+  
+  if (result === 'draw') {
+    flashAndShowResult('draw');
+    return;
+  }
+  
+  // Switch to bot
+  currentPlayer = 'bot';
+  updateTurnIndicator();
+  
+  // Bot move with random delay
+  const delay = 500 + Math.random() * 1500;
+  setTimeout(makeBotMove, delay);
+}
+
+function makeBotMove() {
+  if (!gameActive || currentPlayer !== 'bot' || isFlashing) return;
+  
+  let moveIndex;
+  
+  // AI based on difficulty
+  if (difficulty === 'ez') {
+    // Easy: Random move
+    const emptyCells = board.map((cell, idx) => cell === '' ? idx : -1).filter(idx => idx !== -1);
+    moveIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+  } 
+  else if (difficulty === 'mid') {
+    // Medium: Try to win, block player, else random
+    moveIndex = getWinningMove(botSide) || getWinningMove(playerSide) || getRandomMove();
+  } 
+  else { // xtreem
+    // Hard: Minimax algorithm
+    moveIndex = getBestMove();
+  }
+  
+  // Make bot move
+  board[moveIndex] = botSide;
+  const cell = document.querySelector(`.cell[data-index="${moveIndex}"]`);
+  cell.textContent = botSide === 'cheese' ? '🧀' : '🐭';
+  cell.style.cursor = 'default';
+  
+  // Check for win/draw
+  const result = checkGameResult();
+  if (result === botSide) {
+    flashAndShowResult('lose');
+    return;
+  }
+  
+  if (result === 'draw') {
+    flashAndShowResult('draw');
+    return;
+  }
+  
+  // Switch back to player
+  currentPlayer = 'player';
+  updateTurnIndicator();
+}
+
+function getWinningMove(side) {
+  // Check all possible winning moves
+  for (let i = 0; i < 9; i++) {
+    if (board[i] === '') {
+      board[i] = side;
+      if (checkWin(side)) {
+        board[i] = '';
+        return i;
+      }
+      board[i] = '';
+    }
+  }
+  return null;
+}
+
+function getRandomMove() {
+  const emptyCells = board.map((cell, idx) => cell === '' ? idx : -1).filter(idx => idx !== -1);
+  return emptyCells[Math.floor(Math.random() * emptyCells.length)];
+}
+
+function getBestMove() {
+  // Simple minimax implementation for Tic Tac Toe
+  let bestScore = -Infinity;
+  let bestMove;
+  
+  for (let i = 0; i < 9; i++) {
+    if (board[i] === '') {
+      board[i] = botSide;
+      let score = minimax(board, 0, false);
+      board[i] = '';
+      
+      if (score > bestScore) {
+        bestScore = score;
+        bestMove = i;
+      }
+    }
+  }
+  
+  return bestMove;
+}
+
+function minimax(board, depth, isMaximizing) {
+  const scores = {
+    [botSide]: 10 - depth,
+    [playerSide]: depth - 10,
+    'draw': 0
+  };
+  
+  const result = checkGameResult();
+  if (result !== null) {
+    return scores[result] || 0;
+  }
+  
+  if (isMaximizing) {
+    let bestScore = -Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === '') {
+        board[i] = botSide;
+        let score = minimax(board, depth + 1, false);
+        board[i] = '';
+        bestScore = Math.max(score, bestScore);
+      }
+    }
+    return bestScore;
+  } else {
+    let bestScore = Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === '') {
+        board[i] = playerSide;
+        let score = minimax(board, depth + 1, true);
+        board[i] = '';
+        bestScore = Math.min(score, bestScore);
+      }
+    }
+    return bestScore;
+  }
+}
+
+function checkWin(side) {
+  const winPatterns = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+  ];
+  
+  for (const pattern of winPatterns) {
+    if (pattern.every(index => board[index] === side)) {
+      return pattern;
+    }
+  }
+  return null;
+}
+
+function checkGameResult() {
+  if (checkWin(playerSide)) return playerSide;
+  if (checkWin(botSide)) return botSide;
+  if (board.every(cell => cell !== '')) return 'draw';
+  return null;
+}
+
+function flashAndShowResult(result) {
+  if (isFlashing) return;
+  
+  gameActive = false;
+  isFlashing = true;
+  
+  let squaresToFlash = [];
+  let flashClass = '';
+  
+  if (result === 'win') {
+    // Find winning squares
+    squaresToFlash = checkWin(playerSide);
+    flashClass = 'win-flash';
+    playerScore++;
+    document.getElementById('player-score').textContent = playerScore;
+  } 
+  else if (result === 'lose') {
+    // Find winning squares
+    squaresToFlash = checkWin(botSide);
+    flashClass = 'lose-flash';
+    botScore++;
+    document.getElementById('bot-score').textContent = botScore;
+  } 
+  else { // draw
+    // Flash all squares
+    squaresToFlash = [0,1,2,3,4,5,6,7,8];
+    flashClass = 'draw-flash';
+  }
+  
+  // Flash the squares
+  squaresToFlash.forEach(index => {
+    const cell = document.querySelector(`.cell[data-index="${index}"]`);
+    cell.classList.add(flashClass);
+  });
+  
+  // Wait for flashing to finish
+  setTimeout(() => {
+    // Remove flash classes
+    document.querySelectorAll('.cell').forEach(cell => {
+      cell.classList.remove('win-flash', 'lose-flash', 'draw-flash');
+    });
+    
+    // Show result screen
+    showResult(result);
+    isFlashing = false;
+  }, 1500);
+}
+
+function showResult(result) {
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'flex';
+  gameState = 'RESULT';
+  
+  const icon = document.getElementById('result-icon');
+  const title = document.getElementById('result-title');
+  const message = document.getElementById('result-message');
+  const score = document.getElementById('final-score');
+  
+  if (result === 'win') {
+    icon.textContent = '🎉';
+    title.textContent = 'VICTORY!';
+    title.className = 'result-title win-title';
+    message.textContent = playerSide === 'cheese' ? 'Cheese defeats Mouse!' : 'Mouse outsmarts Cheese!';
+  } else if (result === 'lose') {
+    icon.textContent = '😢';
+    title.textContent = 'DEFEAT!';
+    title.className = 'result-title lose-title';
+    message.textContent = botSide === 'cheese' ? 'Cheese was too strong!' : 'Mouse was too clever!';
+  } else {
+    icon.textContent = '🤝';
+    title.textContent = 'DRAW!';
+    title.className = 'result-title draw-title';
+    message.textContent = 'Stale-mate! No winners today!';
+  }
+  
+  score.textContent = `${playerScore} - ${botScore}`;
+}
+
+function playAgain() {
+  // Reset board but keep scores
+  board = ['', '', '', '', '', '', '', '', ''];
+  gameActive = true;
+  isFlashing = false;
+  currentPlayer = 'player';
+  
+  // Clear cells
+  document.querySelectorAll('.cell').forEach(cell => {
+    cell.textContent = '';
+    cell.style.cursor = 'pointer';
+    cell.classList.remove('win-flash', 'lose-flash', 'draw-flash');
+  });
+  
+  // Go back to game screen
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'flex';
+  gameState = 'PLAYING';
+  updateTurnIndicator();
+}
+
+function quitToMenu() {
+  resetCheeseGame();
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('menu-screen').style.display = 'flex';
+  gameState = 'MENU';
+}
+
+// ==================== SETTINGS FUNCTIONALITY ====================
+function initSettings() {
+  const brightnessSlider = document.getElementById('brightness-slider');
+  const brightnessValue = document.getElementById('brightness-value');
+  const contrastSlider = document.getElementById('contrast-slider');
+  const contrastValue = document.getElementById('contrast-value');
+  const themeSelect = document.getElementById('theme-select');
+  const iconSizeSlider = document.getElementById('icon-size-slider');
+  const iconSizeValue = document.getElementById('icon-size-value');
+  const transparencySlider = document.getElementById('transparency-slider');
+  const transparencyValue = document.getElementById('transparency-value');
+  const snapWindows = document.getElementById('snap-windows');
+
+  // FIXED BRIGHTNESS: 50% = normal (1.0), 100% = brighter (2.0)
+  desktop.style.filter = 'brightness(1.0) contrast(1.0)';
+  brightnessValue.textContent = '100%';
+
+  // Brightness slider - FIXED LOGIC
+  brightnessSlider.addEventListener('input', function() {
+    const value = parseInt(this.value);
+    brightnessValue.textContent = (50 + (value * 0.5)) + '%';
+    
+    // Calculate brightness: 0% = 0.5, 50% = 1.0, 100% = 2.0
+    const brightness = 0.5 + (value / 100) * 1.5;
+    const contrast = parseInt(contrastSlider.value) / 100;
+    desktop.style.filter = `brightness(${brightness}) contrast(${contrast})`;
+  });
+
+  // Contrast slider
+  contrastSlider.addEventListener('input', function() {
+    const value = this.value;
+    contrastValue.textContent = value + '%';
+    const brightness = 0.5 + (parseInt(brightnessSlider.value) / 100) * 1.5;
+    const contrast = value / 100;
+    desktop.style.filter = `brightness(${brightness}) contrast(${contrast})`;
+  });
+
+  // Theme selector - COMPLETE THEME SYSTEM
+  themeSelect.addEventListener('change', function() {
+    const theme = this.value;
+    applyTheme(theme);
+  });
+
+  // Icon size slider
+  iconSizeSlider.addEventListener('input', function() {
+    const value = this.value;
+    iconSizeValue.textContent = value + 'px';
+    
+    document.querySelectorAll('.icon').forEach(icon => {
+      icon.style.width = value + 'px';
+      icon.style.height = value + 'px';
+      icon.style.fontSize = (value * 0.37) + 'px';
+    });
+  });
+
+  // Window transparency slider
+  transparencySlider.addEventListener('input', function() {
+    const value = this.value;
+    transparencyValue.textContent = value + '%';
+    const opacity = value / 100;
+    
+    document.querySelectorAll('.window').forEach(window => {
+      window.style.opacity = opacity;
+    });
+  });
+
+  // Window snap checkbox
+  snapWindows.addEventListener('change', function() {
+    if (this.checked) {
+      document.querySelectorAll('.window').forEach(win => {
+        win.style.transition = 'none';
+      });
+    } else {
+      document.querySelectorAll('.window').forEach(win => {
+        win.style.transition = 'all 0.2s ease';
+      });
+    }
+  });
+
+  // Initialize transparency
+  document.querySelectorAll('.window').forEach(window => {
+    window.style.opacity = transparencySlider.value / 100;
+  });
+}
+
+// Complete theme system
+function applyTheme(theme) {
+  let desktopGradient, taskbarGradient, titlebarGradient, windowBg, textColor;
+  
+  switch(theme) {
+    case 'green':
+      desktopGradient = 'linear-gradient(#2d5a27, #1a3a15)';
+      taskbarGradient = 'linear-gradient(to bottom, #2d5a27, #1a3a15)';
+      titlebarGradient = 'linear-gradient(90deg, #1a4a1a, #2d6a2d)';
+      windowBg = '#e0e0e0';
+      textColor = '#000';
+      break;
+      
+    case 'purple':
+      desktopGradient = 'linear-gradient(#4a2a7a, #2d1a4a)';
+      taskbarGradient = 'linear-gradient(to bottom, #4a2a7a, #2d1a4a)';
+      titlebarGradient = 'linear-gradient(90deg, #3a1a6a, #4a2a7a)';
+      windowBg = '#f0e0ff';
+      textColor = '#000';
+      break;
+      
+    case 'sunset':
+      desktopGradient = 'linear-gradient(#ff6b6b, #4a90e2)';
+      taskbarGradient = 'linear-gradient(to bottom, #ff6b6b, #4a90e2)';
+      titlebarGradient = 'linear-gradient(90deg, #ff6b6b, #ffa500)';
+      windowBg = '#fff0f0';
+      textColor = '#000';
+      break;
+      
+    case 'pink':
+      desktopGradient = 'linear-gradient(#FFB6C1, #FF69B4)';
+      taskbarGradient = 'linear-gradient(to bottom, #FFB6C1, #FF69B4)';
+      titlebarGradient = 'linear-gradient(90deg, #FF69B4, #FF1493)';
+      windowBg = '#fff0f5';
+      textColor = '#000';
+      break;
+      
+    case 'rainbow':
+      desktopGradient = 'linear-gradient(45deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff)';
+      taskbarGradient = 'linear-gradient(to right, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff)';
+      titlebarGradient = 'linear-gradient(90deg, #ff0000, #ffff00, #00ff00)';
+      windowBg = '#ffffff';
+      textColor = '#000';
+      break;
+      
+    case 'dark':
+      desktopGradient = 'linear-gradient(#000000, #1a1a1a)';
+      taskbarGradient = 'linear-gradient(to bottom, #000000, #1a1a1a)';
+      titlebarGradient = 'linear-gradient(90deg, #000000, #333333)';
+      windowBg = '#2a2a2a';
+      textColor = '#fff';
+      break;
+      
+    default: // default blue
+      desktopGradient = 'linear-gradient(#1a3d6f, #0f1f3a)';
+      taskbarGradient = 'linear-gradient(to bottom, #245edc, #1a4ec9)';
+      titlebarGradient = 'linear-gradient(90deg, #0a246a, #1e40af)';
+      windowBg = '#e0e0e0';
+      textColor = '#000';
+  }
+  
+  // Apply theme
+  desktop.style.background = desktopGradient;
+  document.getElementById('taskbar').style.background = taskbarGradient;
+  document.querySelectorAll('.title-bar').forEach(bar => {
+    bar.style.background = titlebarGradient;
+  });
+  document.querySelectorAll('.window').forEach(win => {
+    win.style.background = windowBg;
+    win.style.color = textColor;
+  });
+  document.querySelectorAll('.content').forEach(content => {
+    content.style.background = theme === 'dark' ? '#333' : '#fff';
+    content.style.color = theme === 'dark' ? '#fff' : '#000';
+  });
+}
+
+// ==================== CLOCK ====================
+function updateClock() {
+  const now = new Date();
+  const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const dateString = now.toLocaleDateString();
+  document.getElementById('taskbar-clock').textContent = `${dateString} ${timeString}`;
+}
+
+setInterval(updateClock, 1000);
+
+// Initialize everything
+updateClock();
+</script>
+</body>
+</html>
